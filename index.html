@@ -1,334 +1,262 @@
                                        
-    <!DOCTYPE html>
+       <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quick Survey: Chance to Win a $1,000 Walmart Gift Card</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rewards Survey – Chance to Win a $1,000 Gift Card</title>
   <style>
     :root {
-      --primary: #0071ce;
-      --accent: #ffc220;
-      --dark: #1f2937;
-      --text: #374151;
-      --bg: #f3f4f6;
+      --blue: #0070ba;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 45%, #ffffff 100%);
+      color: var(--dark);
       line-height: 1.5;
-      padding-bottom: 90px; /* Space for sticky CTA on mobile */
     }
 
-    .top-bar {
-      background-color: var(--primary);
-      color: #fff;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
-
-    .container {
-      max-width: 540px;
+    .wrap {
+      max-width: 520px;
       margin: 0 auto;
-      padding: 16px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0071ce 0%, #004f9a 100%);
-      color: #fff;
-      text-align: center;
-      padding: 28px 20px 24px;
-      position: relative;
+      padding: 24px 16px 40px;
     }
 
     .badge {
       display: inline-block;
-      background-color: var(--accent);
-      color: #111;
-      font-weight: 800;
+      background: #dbeafe;
+      color: #1d4ed8;
       font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
       text-transform: uppercase;
-      padding: 4px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .hero h1 {
-      font-size: 26px;
-      line-height: 1.25;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-    }
-
-    .hero p {
-      font-size: 15px;
-      opacity: 0.95;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .gift-card-visual {
-      background: #fff;
-      margin: -16px 20px 20px;
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 2px dashed #cbd5e1;
-      position: relative;
-      z-index: 2;
-    }
-
-    .gift-card-left {
-      text-align: left;
-    }
-
-    .gift-card-left .amount {
+    h1 {
       font-size: 28px;
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
     }
 
-    .gift-card-left .label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      margin-top: 4px;
+    .sub {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 20px;
     }
 
-    .sparkle-icon {
-      font-size: 36px;
-      line-height: 1;
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
     }
 
-    .content {
-      padding: 0 20px 24px;
-    }
-
-    .steps-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--dark);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .steps {
-      list-style: none;
-      margin-bottom: 24px;
-    }
-
-    .steps li {
+    .prize {
       display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .prize-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex: 0 0 auto;
+    }
+
+    .prize strong { display: block; font-size: 18px; }
+    .prize span { color: var(--muted); font-size: 13px; }
+
+    ul.steps {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+    }
+
+    ul.steps li {
+      display: flex;
+      gap: 10px;
       align-items: flex-start;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 12px;
       font-size: 15px;
     }
 
-    .steps li:last-child {
-      border-bottom: none;
-    }
-
-    .step-num {
-      background-color: #e0f2fe;
-      color: var(--primary);
-      font-weight: 800;
-      width: 26px;
-      height: 26px;
+    .num {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
       font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      margin-top: 1px;
     }
 
-    .cta-btn {
+    .cta {
       display: block;
       width: 100%;
-      background-color: #16a34a;
-      background-image: linear-gradient(to bottom, #22c55e, #16a34a);
-      color: #fff;
       text-align: center;
       text-decoration: none;
+      background: linear-gradient(180deg, #22c55e, #16a34a);
+      color: #fff;
       font-size: 18px;
       font-weight: 800;
-      padding: 16px 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      border: none;
-      cursor: pointer;
+      padding: 16px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+      transition: transform .15s ease, filter .15s ease;
     }
 
-    .cta-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.45);
-    }
+    .cta:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .cta:active { transform: translateY(0); }
 
-    .cta-btn:active {
-      transform: translateY(1px);
-    }
-
-    .cta-subtext {
+    .small {
       text-align: center;
+      color: var(--muted);
       font-size: 12px;
-      color: #6b7280;
       margin-top: 10px;
     }
 
-    .trust-row {
-      display: flex;
-      justify-content: space-around;
-      padding: 14px 10px;
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 18px 0 0;
+    }
+
+    .trust div {
       background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
       font-size: 12px;
-      color: #475569;
+      color: #334155;
       font-weight: 600;
     }
 
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .disclaimer {
+    footer {
+      margin-top: 22px;
       font-size: 11px;
-      color: #6b7280;
+      color: #64748b;
       text-align: center;
-      padding: 0 8px;
-      line-height: 1.45;
+      line-height: 1.55;
     }
 
-    .disclaimer p {
-      margin-bottom: 8px;
-    }
-
-    /* Sticky Bottom Bar for Mobile */
-    .sticky-footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      border-top: 1px solid #e5e7eb;
-      padding: 10px 16px;
-      z-index: 100;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
-    }
-
-    .sticky-footer-inner {
-      max-width: 540px;
-      margin: 0 auto;
-    }
+    footer a { color: #475569; }
   </style>
 </head>
 <body>
+  <main class="wrap">
+    <span class="badge">US Rewards Survey</span>
 
-  <div class="top-bar">
-    🇺🇸 US Residents Only • Limited Daily Survey Spots
-  </div>
+    <h1>Answer a Few Questions for a Chance to Win a $1,000 Gift Card</h1>
+    <p class="sub">
+      Complete a short survey with valid information to enter the rewards promotion.
+      Available to US residents on desktop and mobile.
+    </p>
 
-  <div class="container">
-    <div class="card">
-      <div class="hero">
-        <div class="badge">Rewards Opportunity</div>
-        <h1>You Could Win a <span>$1,000</span> Walmart Gift Card!</h1>
-        <p>Tell us about your shopping preferences in a quick survey for a chance to win a $1,000 gift voucher.</p>
-      </div>
-
-      <div class="gift-card-visual">
-        <div class="gift-card-left">
-          <div class="amount">$1,000</div>
-          <div class="label">Gift Card Sweepstakes Entry</div>
+    <section class="card">
+      <div class="prize">
+        <div class="prize-icon" aria-hidden="true">🎁</div>
+        <div>
+          <strong>$1,000 Gift Card Giveaway</strong>
+          <span>Entry via sponsor survey · No purchase necessary</span>
         </div>
-        <div class="sparkle-icon">🎁</div>
       </div>
 
-      <div class="content">
-        <div class="steps-title">How It Works</div>
-        <ul class="steps">
-          <li>
-            <span class="step-num">1</span>
-            <span>Answer a few quick questions about your favorite categories (clothing, electronics, groceries).</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span>Submit your basic email and zip code to register your entry.</span>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <span>Complete the final verification step to finish your survey entry.</span>
-          </li>
-        </ul>
+      <ul class="steps">
+        <li>
+          <span class="num">1</span>
+          <span>Click the button below to open the official offer page.</span>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <span>Answer the short questionnaire using valid details.</span>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <span>Follow the sponsor’s final instructions to submit your entry.</span>
+        </li>
+      </ul>
 
-        <!-- Replace SUBID1HERE / SUBID2HERE dynamically if needed -->
-        <a 
-          href="https://nex.hoprly.com/a?p=o0J7HcGTDszVE2a&o=f0J7dOVKqwp2dTJ&s1=SUBID1HERE&s2=SUBID2HERE" 
-          class="cta-btn"
-          rel="noopener noreferrer"
-        >
-          Start Quick Survey ➔
-        </a>
-        <p class="cta-subtext">Takes less than 1 minute • No purchase necessary</p>
-      </div>
-
-      <div class="trust-row">
-        <div class="trust-item">🔒 Secure Page</div>
-        <div class="trust-item">⏱️ 60-Second Survey</div>
-        <div class="trust-item">📱 All Devices</div>
-      </div>
-    </div>
-
-    <div class="disclaimer">
-      <p><strong>Disclaimer:</strong> This promotion is a survey sweepstakes and is not affiliated with, endorsed by, or sponsored by Walmart Inc. or its subsidiaries. Walmart is a registered trademark of its respective owner.</p>
-      <p>No purchase or payment of any kind is necessary to enter or win. A purchase does not improve your chances of winning. Void where prohibited. Must be 18 years or older and a legal resident of the United States.</p>
-    </div>
-  </div>
-
-  <!-- Sticky Mobile CTA -->
-  <div class="sticky-footer">
-    <div class="sticky-footer-inner">
-      <a 
-        href="https://nex.hoprly.com/a?p=o0J7HcGTDszVE2a&o=f0J7dOVKqwp2dTJ&s1=SUBID1HERE&s2=SUBID2HERE" 
-        class="cta-btn"
-        rel="noopener noreferrer"
+      <!-- Replace the href below with your tracking link -->
+      <a
+        id="offerLink"
+        class="cta"
+        href="https://nex.hoprly.com/a?p=o0J7HcGTDszVE2a&o=f0J7dOXsoHK1EHJ&s1=SUBID1HERE&s2=SUBID2HERE"
+        target="_blank"
+        rel="noopener sponsored nofollow"
       >
-        Claim Your Survey Entry ➔
+        Continue to Survey →
       </a>
-    </div>
-  </div>
 
+      <p class="small">Takes about 1–2 minutes · US only</p>
+
+      <div class="trust" aria-label="Offer highlights">
+        <div>US Residents</div>
+        <div>Mobile &amp; Desktop</div>
+        <div>Chance to Win</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Disclaimer:</strong> This is a promotional landing page for a third-party rewards offer.
+        We are not affiliated with, endorsed by, or sponsored by PayPal or any gift-card issuer.
+        No purchase is necessary to enter or win. A purchase does not improve your chances of winning.
+        Void where prohibited. Terms and eligibility requirements are set by the offer sponsor.
+      </p>
+      <p>
+        Sample contact: 123 Main Street, Suite 200, Austin, TX 78701 · Replace with your real business contact before running traffic.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Optional: automatically pass ?s1=...&s2=... from the landing page URL
+    // into the offer link so tracking works without manual editing.
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const link = document.getElementById('offerLink');
+      if (!link) return;
+
+      const url = new URL(link.href);
+      const s1 = params.get('s1');
+      const s2 = params.get('s2');
+
+      if (s1) url.searchParams.set('s1', s1);
+      if (s2) url.searchParams.set('s2', s2);
+
+      link.href = url.toString();
+    })();
+  </script>
 </body>
-</html>                            
+</html>   
